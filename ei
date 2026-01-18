@@ -1,0 +1,38 @@
+ML flow 8th question:
+mkdir q8
+cd q8
+python3 -m venv myenv
+source myenv/bin/activate
+gedit q88.py
+from sklearn.datasets import load_iris
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+import mlflow
+
+# Load dataset
+X, y = load_iris(return_X_y=True)
+
+# Train-test split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Try different C values
+for c in [0.1, 1.0]:
+    with mlflow.start_run():
+        model = LogisticRegression(C=c, max_iter=200)
+        model.fit(X_train, y_train)
+
+        # Prediction & accuracy
+        acc_score = accuracy_score(y_test, model.predict(X_test))
+
+        # Log to MLflow
+        mlflow.log_param("C", c)
+        mlflow.log_metric("accuracy", acc_score)
+
+        print(f"C={c}, Accuracy={acc_score}")
+python3 q88.py            (if sklearn not there pip install scikit-learn pip install mlflow)
+mlflow ui
+one link press that..............
+
